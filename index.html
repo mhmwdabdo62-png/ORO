@@ -433,7 +433,7 @@
         <span class="btn-arrow">←</span>
       </a>
 
-      <!-- 2. طلب أوردر (بدون رقم على الزرار - يفتح الرقم في نافذة هاتفية) -->
+      <!-- 2. طلب أوردر -->
       <button type="button" id="orderBtn" class="btn-3d btn-order">
         <span class="btn-left">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -452,7 +452,7 @@
       <a
         id="instagramBtn"
         class="btn-3d btn-insta"
-        href="https://instagram.com/orocafe"
+        href="https://www.instagram.com/oro_coffee.eg?lqvp=MWV1M25iYmY0NGQ3dA=="
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -474,14 +474,14 @@
     <div class="modal-card">
       <div class="modal-title" id="modalTitle">رقم طلب الأوردر</div>
       <div class="modal-sub">اضغط اتصال لفتح الهاتف مباشرة أو انسخ الرقم</div>
-      <div class="phone-box" id="modalPhoneText">+20 100 000 0000</div>
+      <div class="phone-box" id="modalPhoneText">01034714265</div>
 
       <div class="modal-actions">
-        <a id="callNowLink" class="modal-btn call-btn" href="tel:+201000000000">اتصال الآن</a>
+        <a id="callNowLink" class="modal-btn call-btn" href="tel:+201034714265">اتصال الآن</a>
         <button type="button" id="copyPhoneBtn" class="modal-btn copy-btn">نسخ الرقم</button>
       </div>
 
-      <a id="waLink" class="wa-link" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">
+      <a id="waLink" class="wa-link" href="https://wa.me/201034714265" target="_blank" rel="noopener noreferrer">
         طلب سريع عبر واتساب
       </a>
 
@@ -493,12 +493,12 @@
 
   <script>
     const config = {
-      logoSrc: "logo.jpg", // ضع صورة اللوجو بنفس الاسم بجانب index.html
+      logoSrc: "logo.jpg",
       menuUrl: "https://example.com/oro-cafe-menu",
-      phoneRaw: "+201000000000",
-      phonePretty: "+20 100 000 0000",
-      whatsappNumber: "201000000000",
-      instagramUrl: "https://instagram.com/orocafe"
+      phoneRaw: "+201034714265",
+      phonePretty: "01034714265",
+      whatsappNumber: "201034714265",
+      instagramUrl: "https://www.instagram.com/oro_coffee.eg?lqvp=MWV1M25iYmY0NGQ3dA=="
     };
 
     const board = document.getElementById("board");
@@ -514,7 +514,6 @@
     const closeModalBtn = document.getElementById("closeModalBtn");
     const toast = document.getElementById("toast");
 
-    // تطبيق البيانات
     logoImg.src = config.logoSrc;
     menuBtn.href = config.menuUrl;
     instagramBtn.href = config.instagramUrl;
@@ -522,7 +521,6 @@
     callNowLink.href = `tel:${config.phoneRaw}`;
     waLink.href = `https://wa.me/${config.whatsappNumber}`;
 
-    // إضاءة تتبع الماوس داخل اللوحة
     board.addEventListener("pointermove", (e) => {
       const rect = board.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -558,7 +556,7 @@
 
     copyPhoneBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(config.phoneRaw);
+        await navigator.clipboard.writeText(config.phonePretty);
         showToast("تم نسخ الرقم بنجاح");
       } catch {
         showToast("انسخ الرقم يدوياً من المربع");
